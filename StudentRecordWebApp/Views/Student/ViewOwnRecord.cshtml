@@ -1,0 +1,55 @@
+﻿@model StudentRecordWebApp.Models.Student
+
+@{
+    ViewData["Title"] = "My Academic Record";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">My Academic Record</h2>
+
+    <div class="card shadow p-4">
+        <dl class="row">
+            <dt class="col-sm-4">Roll Number</dt>
+            <dd class="col-sm-8">@Model.RollNumber</dd>
+
+            <dt class="col-sm-4">Name</dt>
+            <dd class="col-sm-8">@Model.Name</dd>
+
+            <dt class="col-sm-4">Maths</dt>
+            <dd class="col-sm-8">@Model.Maths</dd>
+
+            <dt class="col-sm-4">Physics</dt>
+            <dd class="col-sm-8">@Model.Physics</dd>
+
+            <dt class="col-sm-4">Chemistry</dt>
+            <dd class="col-sm-8">@Model.Chemistry</dd>
+
+            <dt class="col-sm-4">English</dt>
+            <dd class="col-sm-8">@Model.English</dd>
+
+            <dt class="col-sm-4">Programming</dt>
+            <dd class="col-sm-8">@Model.Programming</dd>
+
+           
+            <dt class="col-sm-4 fw-bold">Total Marks</dt>
+            <dd class="col-sm-8 fw-bold text-primary">@Model.Total</dd>
+
+            <dt class="col-sm-4 fw-bold">Average</dt>
+            <dd class="col-sm-8 fw-bold text-success">
+                @((Model.Total / 5.0).ToString("F2"))
+            </dd>
+
+            <dt class="col-sm-4 fw-bold">Grade</dt>
+            <dd class="col-sm-8 fw-bold @(Model.Grade == "Failed" ? "text-danger" : "text-black")">
+                @Model.Grade
+            </dd>
+        </dl>
+    </div>
+
+    <div class="text-center mt-4">
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            <button class="btn btn-outline-danger">Logout</button>
+        </form>
+    </div>
+</div>

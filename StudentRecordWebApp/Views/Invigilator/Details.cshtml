@@ -1,0 +1,31 @@
+﻿@model StudentRecordWebApp.Models.Student
+@{
+    ViewData["Title"] = "Student Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Details for @Model.Name</h2>
+
+    <dl class="row">
+        <dt class="col-sm-3">Roll Number</dt>
+        <dd class="col-sm-9">@Model.RollNumber</dd>
+
+        <dt class="col-sm-3">Maths</dt>
+        <dd class="col-sm-9">@Model.Maths</dd>
+
+        <dt class="col-sm-3">Physics</dt>
+        <dd class="col-sm-9">@Model.Physics</dd>
+
+        <dt class="col-sm-3">Chemistry</dt>
+        <dd class="col-sm-9">@Model.Chemistry</dd>
+
+        <dt class="col-sm-3">English</dt>
+        <dd class="col-sm-9">@Model.English</dd>
+
+        <dt class="col-sm-3">Programming</dt>
+        <dd class="col-sm-9">@Model.Programming</dd>
+    </dl>
+
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</div>

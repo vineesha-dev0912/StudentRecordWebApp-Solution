@@ -1,0 +1,36 @@
+﻿@model StudentRecordWebApp.Models.Student
+
+@{
+    ViewData["Title"] = "Delete Student";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-3 text-danger">Delete Confirmation</h2>
+
+        <p class="fs-5">
+            Are you sure you want to <strong>delete</strong> the following student?
+        </p>
+
+        <dl class="row">
+            <dt class="col-sm-4">Roll Number</dt>
+            <dd class="col-sm-8">@Model.RollNumber</dd>
+
+            <dt class="col-sm-4">Name</dt>
+            <dd class="col-sm-8">@Model.Name</dd>
+        </dl>
+
+        <form asp-action="Delete" method="post">
+            <div class="mb-3">
+                <label for="RollNumber" class="form-label">Confirm Roll Number</label>
+                <input type="number" asp-for="RollNumber" class="form-control" readonly />
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-danger me-2">Yes, Delete</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

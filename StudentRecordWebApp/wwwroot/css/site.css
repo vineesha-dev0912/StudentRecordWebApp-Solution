@@ -1,0 +1,87 @@
+/* Reset and base styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom right, #e3f2fd, #bbdefb);
+    color: #333;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #1976d2 !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+.navbar .nav-link {
+    color: #fff !important;
+}
+
+    .navbar .nav-link:hover {
+        color: #bbdefb !important;
+    }
+
+/* Footer */
+footer.footer {
+    background-color: #e3f2fd;
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #1976d2;
+    border-color: #1565c0;
+}
+
+    .btn-primary:hover {
+        background-color: #1565c0;
+        border-color: #0d47a1;
+    }
+
+/* Main container */
+.container {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Tables */
+.table th {
+    background-color: #1976d2;
+    color: #fff;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+/* Forms */
+.form-control:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 0.2rem rgba(25, 118, 210, 0.25);
+}
+
+label {
+    font-weight: 500;
+}
+
+/* Page title */
+h1, h2, h3 {
+    color: #0d47a1;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+}

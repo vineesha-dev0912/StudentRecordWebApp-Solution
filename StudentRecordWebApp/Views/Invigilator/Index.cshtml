@@ -1,0 +1,120 @@
+﻿@model IEnumerable<StudentRecordWebApp.Models.Student>
+@{
+    ViewData["Title"] = "All Students";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <!-- Heading with Logout button -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Student Records</h2>
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            <button type="submit" class="btn btn-outline-danger">Logout</button>
+        </form>
+    </div>
+
+    <!-- Add Button -->
+    <a asp-action="Create" class="btn btn-success mb-3">Add New Student</a>
+
+    <!-- Success Message -->
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">@TempData["Message"]</div>
+    }
+
+    <!-- Student Table -->
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Password</th>
+                <th>Maths</th>
+                <th>Physics</th>
+                <th>Chemistry</th>
+                <th>English</th>
+                <th>Programming</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model)
+            {
+                <tr>
+                    <td>@student.RollNumber</td>
+                    <td>@student.Name</td>
+
+                    <!-- Password Toggle -->
+                    <td>
+                        <span id="pw-@student.RollNumber" class="d-none">@student.Password</span>
+                        <span id="dots-@student.RollNumber">••••••</span>
+                        <button type="button"
+                                class="btn btn-sm btn-outline-secondary"
+                                onclick="togglePassword(@student.RollNumber)">
+                            Show
+                        </button>
+                    </td>
+
+                    <td>@student.Maths</td>
+                    <td>@student.Physics</td>
+                    <td>@student.Chemistry</td>
+                    <td>@student.English</td>
+                    <td>@student.Programming</td>
+
+                    <!-- Toggle Active Status -->
+                    <td>
+                        <form asp-action="ToggleActive" asp-route-rollNumber="@student.RollNumber" method="post">
+                            <div class="form-check form-switch">
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       name="IsActive"
+                                       value="true"
+                                       onchange="this.form.submit()"
+                                       @(student.IsActive ? "checked" : "") />
+                                <label class="form-check-label text-@(student.IsActive ? "success" : "secondary")">
+                                    @(student.IsActive ? "Active" : "Inactive")
+                                </label>
+                            </div>
+                        </form>
+                    </td>
+
+
+                    <!-- Actions (only if Active) -->
+                    <td>
+                        @if (student.IsActive)
+                        {
+                            <a asp-action="Details" asp-route-rollNumber="@student.RollNumber" class="btn btn-info btn-sm">View</a>
+                            <a asp-action="Edit" asp-route-rollNumber="@student.RollNumber" class="btn btn-warning btn-sm">Edit</a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No Actions</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePassword(rollNo) {
+            const passSpan = document.getElementById("pw-" + rollNo);
+            const dotsSpan = document.getElementById("dots-" + rollNo);
+            const button = event.target;
+
+            if (passSpan.classList.contains("d-none")) {
+                passSpan.classList.remove("d-none");
+                dotsSpan.classList.add("d-none");
+                button.textContent = "Hide";
+            } else {
+                passSpan.classList.add("d-none");
+                dotsSpan.classList.remove("d-none");
+                button.textContent = "Show";
+            }
+        }
+    </script>
+}
